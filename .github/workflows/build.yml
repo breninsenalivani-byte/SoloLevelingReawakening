@@ -20,7 +20,7 @@ jobs:
           java-version: '17'
 
       - name: Extrair projeto
-        run: unzip -q SoloLevelingReawakening_Forge_1.20.1_v1.2.zip -d project
+        run: unzip -q SoloLevelingReawakening_Forge_1.20.1_v2.zip -d project
 
       - name: Corrigir configuração do Forge
         run: sed -i '/dependencyResolutionManagement/d' project/settings.gradle
