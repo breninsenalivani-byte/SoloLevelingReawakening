@@ -21,7 +21,7 @@ jobs:
 
       - name: Extrair projeto
         run: |
-          unzip -q SoloLevelingReawakening_Forge_1.20.1_Project.zip -d project
+          unzip -q SoloLevelingReawakening_Forge_1.20.1_v1.2.zip -d project
 
       - name: Compilar mod
         uses: gradle/gradle-build-action@v3
