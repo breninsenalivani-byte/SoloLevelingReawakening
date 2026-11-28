@@ -24,7 +24,9 @@ jobs:
 
       - name: Corrigir configuração do Forge
         run: sed -i '/dependencyResolutionManagement/d' project/settings.gradle
-
+      - name: Corrigir mensagens do mod
+        run: |
+          sed -i 's/(m,c)->{ c\.enqueueWork(/(m,ctx)->{ var c=ctx.get(); c.enqueueWork(/g' project/src/main/java/com/brenin/sololeveling/Network.java
       - name: Compilar mod
         uses: gradle/gradle-build-action@v3
         with:
