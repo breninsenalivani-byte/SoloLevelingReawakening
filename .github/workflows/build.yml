@@ -24,9 +24,21 @@ jobs:
 
       - name: Corrigir configuração do Forge
         run: sed -i '/dependencyResolutionManagement/d' project/settings.gradle
-      - name: Corrigir mensagens do mod
+
+      - name: Corrigir Network
         run: |
           sed -i 's/(m,c)->{ c\.enqueueWork(/(m,ctx)->{ var c=ctx.get(); c.enqueueWork(/g' project/src/main/java/com/brenin/sololeveling/Network.java
+
+      - name: Corrigir quebra de linha do ShadowScreen
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("project/src/main/java/com/brenin/sololeveling/client/ShadowScreen.java")
+          s = p.read_text()
+          s = s.replace(r'\nimport ', '\nimport ')
+          p.write_text(s)
+          PY
+
       - name: Compilar mod
         uses: gradle/gradle-build-action@v3
         with:
